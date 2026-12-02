@@ -1,0 +1,61 @@
+@model IReadOnlyList<EmployeeManangment.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employees Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Employees Management</h1>
+    <a asp-action="Create" class="btn btn-primary">Add New Employee</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-sm-8 col-md-6">
+        <input type="search" name="searchTerm" value="@ViewBag.SearchTerm"
+               class="form-control" placeholder="Search employees" aria-label="Search employees" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+    </div>
+    @if (ViewBag.SearchTerm is string searchTerm && !string.IsNullOrEmpty(searchTerm))
+    {
+        <div class="col-auto">
+            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    }
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Full Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Phone Number</th>
+                <th scope="col">Hire Date</th>
+                <th scope="col">Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No employees found.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var employee in Model)
+                {
+                    <tr>
+                        <td>@employee.FullName</td>
+                        <td>@employee.Email</td>
+                        <td>@employee.PhoneNumber</td>
+                        <td>@employee.HireDate.ToString("yyyy-MM-dd")</td>
+                        <td>@employee.Department</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
